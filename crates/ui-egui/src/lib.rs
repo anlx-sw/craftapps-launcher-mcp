@@ -30,6 +30,7 @@ mod fonts;
 pub mod framework;
 pub mod i18n;
 pub mod icons;
+mod hosted;
 mod install_target;
 mod local_time;
 pub mod model;

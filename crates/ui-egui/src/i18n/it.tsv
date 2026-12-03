@@ -1,0 +1,505 @@
+# Italian (it) catalog for ArtCraft Launcher.
+# Format: context<TAB>source<TAB>translation
+# Empty context = plain UI string (tl!, t).
+# @id = command-id keyed (tr_id).
+# @plural = plural forms: one|other (only 1 is "one" in Italian; "app" doesn't change).
+# @msg = status/error message template (message, msg).
+# Other context = disambiguation for tr_ctx.
+#
+# Clean-room: written from the meaning of ArtCraft Launcher's English labels, in standard Italian.
+# The interface addresses the user as "tu", as Italian software usually does. "App" is feminine
+# ("l'app è installata"), so statuses about an app agree with it.
+#
+# Coverage: the whole interface: every menu string and tl! literal (complete_menus = true).
+# Left in English on purpose: product name "ArtCraft Launcher" (and its "Launcher" tag), suite
+# name "Craft App Suite", app names (PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft,
+# PdfCraft, EffectCraft, WordCraft, DeckCraft, GridCraft, CADCraft, SoundCraft, FigCraft,
+# TextureCraft, MaterialCraft, Craft Anything, SolidCraft), "GitHub",
+# "Discord".
+# Trailing "…" (U+2026) must be preserved. Placeholders {name}, {n}, {version}, {count}, {v},
+# {what}, {unit}, {real}, {e} must appear in translation.
+
+	Launcher	Launcher
+	Craft App Suite	Craft App Suite
+	Open Source Tools for Creatives, Makers, and Builders	Strumenti open source per creativi, maker e costruttori
+	Settings	Impostazioni
+	Check for updates	Controlla aggiornamenti
+	Grid	Griglia
+	Table	Tabella
+	Show apps as cards	Mostra le app come schede
+	Show apps as a table	Mostra le app come tabella
+	All	Tutte
+	Updates	Aggiornamenti
+	Not installed	Non installate
+	Search apps	Cerca app
+	Sort	Ordina
+	Suite order	Ordine della suite
+	Name	Nome
+	Inspired by	Ispirata a
+	Status	Stato
+	Installed version	Versione installata
+	Latest version	Ultima versione
+	Newest release	Rilascio più recente
+	Discord	Discord
+	GitHub	GitHub
+	Website	Sito web
+	Classic apps	App classiche
+	New apps	Nuove app
+	Classic	Classica
+	NEW	NUOVA
+	Install	Installa
+	Update to {v}	Aggiorna a {v}
+	Open	Apri
+	Download for {os}	Scarica per {os}
+	Download	Scarica
+	Coming soon	In arrivo
+	Checking…	Controllo in corso…
+	Not available	Non disponibile
+	Offline	Offline
+	Downloading {done} of {total}	Download di {done} su {total}
+	Downloading…	Download in corso…
+	Reconnecting…	Riconnessione…
+	Verifying…	Verifica…
+	Installing, then restarting…	Installazione, poi riavvio…
+	Installing…	Installazione…
+	Removing…	Rimozione…
+	Pause download	Metti in pausa il download
+	Cancel download	Annulla il download
+	Resume download	Riprendi il download
+	Discard download	Elimina il download
+	Release notes	Note di rilascio
+	Show in Finder	Mostra nel Finder
+	Show in Explorer	Mostra in Esplora file
+	Show in Files	Mostra in File
+	Reinstall	Reinstalla
+	Uninstall…	Disinstalla…
+	All releases	Tutti i rilasci
+	ArtCraft Launcher {version} is available.	ArtCraft Launcher {version} è disponibile.
+	Dismiss	Ignora
+	Update and restart	Aggiorna e riavvia
+	A new version is available. Would you like to relaunch with the updated version?	È disponibile una nuova versione. Vuoi riavviare con la versione aggiornata?
+	A new version is available. Download it to replace this version?	È disponibile una nuova versione. Vuoi scaricarla per sostituire questa versione?
+	Later	Più tardi
+	What's new	Novità
+	No notes were published with this release.	Con questo rilascio non sono state pubblicate note.
+	Released {date}	Rilasciata il {date}
+	Open on GitHub	Apri su GitHub
+	Close	Chiudi
+	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	Only when I ask	Solo quando lo chiedo
+	Automatically download and install updates	Scarica e installa automaticamente gli aggiornamenti
+	Notify me when an installed app has an update	Avvisami quando un'app installata ha un aggiornamento
+	Include pre-releases (betas and release candidates)	Includi le versioni di anteprima (beta e release candidate)
+	Installing on Linux	Installazione su Linux
+	Install new apps as	Installa le nuove app come
+	System package (recommended)	Pacchetto di sistema (consigliato)
+	Updates always use the format an app was installed with.	Gli aggiornamenti usano sempre il formato con cui l'app è stata installata.
+	Running in the background	Esecuzione in background
+	Keep running in the tray when the window is closed	Resta attivo nell'area di notifica quando la finestra viene chiusa
+	ArtCraft Launcher is still running	ArtCraft Launcher è ancora in esecuzione
+	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	È nell'area di notifica: aprilo o chiudilo dall'icona nella barra di sistema, o disattiva questo avviso nelle impostazioni.
+	Show the window on the current desktop	Mostra la finestra sulla scrivania attuale
+	Start ArtCraft Launcher when I log in	Avvia ArtCraft Launcher all'accesso
+	Community	Community
+	Questions, ideas and news from the ArtCraft team	Domande, idee e novità dal team di ArtCraft
+	Appearance	Aspetto
+	Quit ArtCraft Launcher	Esci da ArtCraft Launcher
+	Done	Fine
+	Uninstall {name}?	Disinstallare {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	L'app verrà spostata nel Cestino. I tuoi documenti e le impostazioni restano.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows la rimuoverà come qualsiasi programma installato. I tuoi documenti e le impostazioni restano.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Il gestore di pacchetti del sistema la rimuoverà e potrebbe chiederti la password. I tuoi documenti e le impostazioni restano.
+	The app will be removed. Your documents and settings stay.	L'app verrà rimossa. I tuoi documenti e le impostazioni restano.
+	Uninstall	Disinstalla
+	Cancel	Annulla
+	Checked {ago}	Controllato {ago}
+	just now	adesso
+	yesterday	ieri
+	{month} {day}, {year}	{day} {month} {year}
+	Automatically	Automaticamente
+	Every Craft app	Tutte le app Craft
+	Apps on this computer	App su questo computer
+	Installed apps with a newer version	App installate con una versione più recente
+	Apps you can install	App che puoi installare
+	Hide App	Nascondi app
+	Unhide App	Mostra app
+	Hidden Apps	App nascoste
+	Apps you hid	App che hai nascosto
+	Checked {ago} · using {sources}	Controllato {ago} · tramite {sources}
+	{a} and {b}	{a} e {b}
+	Join the Discord	Unisciti al Discord
+	Learn more	Scopri di più
+	Minimize	Riduci a icona
+	Maximize	Ingrandisci
+	Restore	Ripristina
+	New	Nuova
+	OK	OK
+	Open link	Apri link
+	Update	Aggiorna
+	{name} icon	Icona di {name}
+	Loading ArtCraft Launcher…	Caricamento di ArtCraft Launcher…
+	Cancel update	Annulla l'aggiornamento
+	Stop waiting; the update can be started again later	Smetti di attendere; potrai riavviare l'aggiornamento più tardi
+	Download again	Scarica di nuovo
+	Install cancelled	Installazione annullata
+	Install cancelled. The download is kept for the next try.	Installazione annullata. Il download viene conservato per il prossimo tentativo.
+	Update cancelled	Aggiornamento annullato
+	Uninstall cancelled	Disinstallazione annullata
+	Retry install	Riprova l'installazione
+	Retry update to {version}	Riprova l'aggiornamento a {version}
+	The download is still here. It's checked again, then installed.	Il download è ancora qui. Viene verificato di nuovo, poi installato.
+	Waiting for another app…	In attesa di un'altra app…
+	Waiting for other installs…	In attesa di altre installazioni…
+	Installer (.msi)	Programma di installazione (.msi)
+	Portable (.zip)	Portatile (.zip)
+	Disk image (.dmg)	Immagine disco (.dmg)
+	Debian package (.deb)	Pacchetto Debian (.deb)
+	RPM package (.rpm)	Pacchetto RPM (.rpm)
+	Flatpak bundle	Pacchetto Flatpak
+	Tarball (.tar.gz)	Archivio tar (.tar.gz)
+photocraft	Image editing	Fotoritocco
+vectorcraft	Vector illustration	Illustrazione vettoriale
+filmcraft	Video editing, color and sound	Montaggio video, colore e audio
+lightcraft	Photo library and raw development	Libreria fotografica e sviluppo raw
+pdfcraft	Reading, organizing and protecting PDFs	Lettura, organizzazione e protezione dei PDF
+effectcraft	Motion graphics and visual effects	Motion graphics ed effetti visivi
+designcraft	Page layout and publishing	Impaginazione ed editoria
+wordcraft	Writing and document design	Scrittura e impaginazione di documenti
+deckcraft	Presentations and slide shows	Presentazioni e slideshow
+gridcraft	Spreadsheets and data	Fogli di calcolo e dati
+cadcraft	Computer-aided design and drafting	Progettazione e disegno tecnico assistiti dal computer
+soundcraft	Recording, editing and mixing audio	Registrazione, editing e missaggio audio
+figcraft	Interface design and prototyping	Design di interfacce e prototipazione
+month	Jan	gen
+month	Feb	feb
+month	Mar	mar
+month	Apr	apr
+month	May	mag
+month	Jun	giu
+month	Jul	lug
+month	Aug	ago
+month	Sep	set
+month	Oct	ott
+month	Nov	nov
+month	Dec	dic
+	Not checked yet	Non ancora controllato
+	GitHub's hourly limit was reached; full details return in {min} min	Raggiunto il limite orario di GitHub; i dettagli completi tornano tra {min} min
+	GitHub limit hit; back in {min} min	Limite GitHub raggiunto; di nuovo tra {min} min
+	Installing for {platform}	Installazione per {platform}
+	Downloads for {platform}	Download per {platform}
+	No downloads for this system	Nessun download per questo sistema
+	Join the ArtCraft community on Discord	Unisciti alla community di ArtCraft su Discord
+	ArtCraft on {name}	ArtCraft su {name}
+	Couldn't open {name}: {e}	Impossibile aprire {name}: {e}
+	Download cancelled	Download annullato
+	Available to install	Disponibile da installare
+	Available	Disponibile
+	Installed · up to date	Installata · aggiornata
+	Update available	Aggiornamento disponibile
+	Installed	Installata
+	installed	installata
+	Not available here	Non disponibile qui
+	Updating…	Aggiornamento…
+	Update paused	Aggiornamento in pausa
+	Download paused	Download in pausa
+	{version} installed → {latest} released	{version} installata → {latest} rilasciata
+	Version {version}	Versione {version}
+	{installed} installed · latest {latest}	{installed} installata · ultima {latest}
+	Installed · latest {latest}	Installata · ultima {latest}
+	Version {version} installed	Versione {version} installata
+	Version {latest}	Versione {latest}
+	No release published yet	Nessun rilascio ancora pubblicato
+	ArtCraft Launcher	ArtCraft Launcher
+	App	App
+	Latest	Ultima
+	Released	Rilasciata
+	Auto	Automatica
+	Language	Lingua
+	Ascending	Crescente
+	Descending	Decrescente
+	Click to reverse the order	Fai clic per invertire l'ordine
+	Click to sort by this column	Fai clic per ordinare per questa colonna
+	Like {name}	Come {name}
+	{done} of {total}	{done} di {total}
+	Downloading	Download
+	Verifying checksum…	Verifica del checksum…
+	Resume	Riprendi
+	{done} of {total} downloaded	{done} di {total} scaricati
+	{done} downloaded	{done} scaricati
+	Checking for updates…	Ricerca aggiornamenti…
+	Downloads the new version, replaces this one and opens it again	Scarica la nuova versione, sostituisce questa e la riapre
+	Couldn't check for updates: {f}	Impossibile controllare gli aggiornamenti: {f}
+	Website (coming soon)	Sito web (in arrivo)
+	GitHub repository	Repository GitHub
+	ArtCraft	ArtCraft
+	Update 1 app	Aggiorna 1 app
+	Update all ({count})	Aggiorna tutte ({count})
+	⊞  Grid	⊞  Griglia
+	☰  Table	☰  Tabella
+	🔍  Search apps	🔍  Cerca app
+	{name} {version}	{name} {version}
+	Match system	Come il sistema
+	Dark	Scuro
+	Light	Chiaro
+	Full changelog	Registro completo delle modifiche
+	link	link
+	No apps match	Nessuna app corrisponde
+	Open ArtCraft Launcher to update.	Apri ArtCraft Launcher per aggiornare.
+	{name} {v} is available	{name} {v} è disponibile
+	{count} updates are available	Sono disponibili {count} aggiornamenti
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Queste note non sono state scaricate (raggiunto il limite di richieste di GitHub). Le trovi nella pagina del rilascio.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Se attivo, aprendo il launcher dalla barra dei menu la sua finestra si sposta sulla scrivania in cui ti trovi. Se disattivo, macOS ti porta sulla scrivania in cui si trovava la finestra.
+	Couldn't change the login item: {e}	Impossibile modificare l'avvio all'accesso: {e}
+column	App	App
+column	Installed	Installata
+column	Latest	Ultima
+column	Released	Rilasciata
+filter	Installed	Installate
+	App details	Dettagli dell'app
+	Close (Esc)	Chiudi (Esc)
+	Features	Funzionalità
+	Latest release	Ultimo rilascio
+	Version	Versione
+	Platforms	Piattaforme
+	Releases	Rilasci
+	Enlarge picture	Ingrandisci immagine
+	Click to enlarge	Fai clic per ingrandire
+	Previous picture (←)	Immagine precedente (←)
+	Next picture (→)	Immagine successiva (→)
+	Loading pictures…	Caricamento immagini…
+	Pictures couldn't be loaded. Reopen this page to try again.	Impossibile caricare le immagini. Riapri questa pagina per riprovare.
+	{name} details	Dettagli di {name}
+@plural	{n} app|{n} apps	{n} app|{n} app
+@plural	{n} min ago|{n} min ago	{n} min fa|{n} min fa
+@plural	{n} h ago|{n} h ago	{n} h fa|{n} h fa
+@plural	{n} day ago|{n} days ago	{n} giorno fa|{n} giorni fa
+@msg	Couldn't open {name}: {e}	Impossibile aprire {name}: {e}
+@msg	Download cancelled	Download annullato
+@msg	{name} updated to {version}	{name} aggiornata alla versione {version}
+@msg	{name} installed: {version}	{name} installata: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	{name} aggiornata alla versione {version} (questo rilascio non pubblica un checksum, quindi è stata verificata solo la dimensione)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	{name} installata: {version} (questo rilascio non pubblica un checksum, quindi è stata verificata solo la dimensione)
+@msg	{name} was removed	{name} è stata rimossa
+@msg	{name} is running. Quit it, then try again.	{name} è in esecuzione. Chiudila, poi riprova.
+@id	app.install	Installa
+@id	app.update	Aggiorna a {v}
+@id	app.open	Apri
+@id	app.download	Scarica per {os}
+@id	app.reveal	Mostra nel Finder
+@id	app.reinstall	Reinstalla
+@id	app.uninstall	Disinstalla…
+@id	app.notes	Note di rilascio
+@id	app.website	Sito web
+@id	app.github	Repository GitHub
+@id	app.releases	Tutti i rilasci
+@id	launcher.update	Aggiorna e riavvia
+@id	launcher.download	Scarica
+@id	launcher.notes	Novità
+@id	launcher.dismiss	Ignora
+@id	settings.open	Impostazioni
+@id	settings.quit	Esci da ArtCraft Launcher
+@id	view.grid	Griglia
+@id	view.table	Tabella
+@id	filter.all	Tutte
+@id	filter.installed	Installate
+@id	filter.updates	Aggiornamenti
+@id	filter.notinstalled	Non installate
+@id	sort.suite	Ordine della suite
+@id	sort.name	Nome
+@id	sort.inspired	Ispirata a
+@id	sort.status	Stato
+@id	sort.installed	Versione installata
+@id	sort.latest	Ultima versione
+@id	sort.released	Rilascio più recente
+@id	help.discord	Discord
+@id	help.github	GitHub
+@id	help.website	Sito web
+@id	update.check	Controlla aggiornamenti
+@id	update.check_auto	Controlla automaticamente gli aggiornamenti
+@id	update.notify	Avvisami quando un'app installata ha un aggiornamento
+@id	update.prereleases	Includi le versioni di anteprima (beta e release candidate)
+@id	linux.preferred_kind	Installa le nuove app come
+@id	tray.close_to_tray	Resta attivo nell'area di notifica quando la finestra viene chiusa
+@id	tray.show_on_current_desktop	Mostra la finestra sulla scrivania attuale
+@id	tray.login_item	Avvia ArtCraft Launcher all'accesso
+@id	appearance.theme	Aspetto
+	Show ArtCraft Launcher	Mostra ArtCraft Launcher
+	Check for Updates	Controlla aggiornamenti
+	Visit getartcraft.com	Visita getartcraft.com
+	ArtCraft on GitHub	ArtCraft su GitHub
+	Join the ArtCraft Discord	Unisciti al Discord di ArtCraft
+@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} aggiornamento disponibile|ArtCraft Launcher · {n} aggiornamenti disponibili
+
+# A launcher server's MCP server (Settings, an app's details, the access-token dialogs).
+	MCP server	Server MCP
+	Control {name} from Claude or other MCP clients	Controlla {name} da Claude o da altri client MCP
+	MCP server for {name}	Server MCP per {name}
+	Turn on the MCP server in Settings to reach it.	Attiva il server MCP nelle Impostazioni per raggiungerla.
+	Its command-line tool isn't installed yet.	Il suo strumento a riga di comando non è ancora installato.
+	Address	Indirizzo
+	Copy	Copia
+	Copied to the clipboard	Copiato negli appunti
+	Work folder	Cartella di lavoro
+	Space used	Spazio usato
+	Turn on the MCP server	Attiva il server MCP
+	When off, no app can be reached, whatever its own switch says.	Se è spento, nessuna app è raggiungibile, qualunque cosa dica il suo interruttore.
+	Apps on MCP	App su MCP
+	No app is on yet.	Ancora nessuna app attiva.
+	Empty	Svuota
+	Turn an app on or off in its details.	Attiva o disattiva un'app dai suoi dettagli.
+	Delete files not changed for	Elimina i file non modificati da
+	Never	Mai
+	Sessions at once	Sessioni contemporanee
+	Access tokens	Token di accesso
+	New token	Nuovo token
+	No tokens yet.	Ancora nessun token.
+	All apps	Tutte le app
+	Used {ago}	Usato {ago}
+	Not used yet	Mai usato
+	Revoke	Revoca
+	A token is shown only once, when it's made; the server keeps only its fingerprint. Give each client its own token, so you can revoke one without touching the others.	Un token si vede una volta sola, quando viene creato; il server ne conserva solo l'impronta. Dai a ogni client il suo token, così puoi revocarne uno senza toccare gli altri.
+	New MCP token	Nuovo token MCP
+	Allowed apps	App consentite
+	Create	Crea
+	Copy it now: it won't be shown again.	Copialo adesso: non verrà più mostrato.
+	Token	Token
+	For Claude Code	Per Claude Code
+	For other MCP clients, add a remote server with the app's address and the header Authorization: Bearer followed by this token.	Per altri client MCP, aggiungi un server remoto con l'indirizzo dell'app e l'intestazione Authorization: Bearer seguita da questo token.
+	I've copied the token	Ho copiato il token
+	Its MCP work folder on the server is deleted too.	Viene eliminata anche la sua cartella di lavoro MCP sul server.
+@plural	{n} day|{n} days	{n} giorno|{n} giorni
+@msg	{name}: MCP server ready	{name}: server MCP pronto
+
+# The launcher server's OAuth page, where the administrator lets an MCP client in.
+	Connect {client} to ArtCraft Launcher	Collega {client} ad ArtCraft Launcher
+	{client} asks to use the Craft Apps on this server over MCP: to open, edit and save files in their work folders.	{client} chiede di usare le Craft App di questo server tramite MCP: per aprire, modificare e salvare file nelle loro cartelle di lavoro.
+	After you allow it, you go back to {host}.	Dopo che avrai consentito, tornerai a {host}.
+	Apps it may use	App che può usare
+	Administrator	Amministratore
+	Password	Password
+	Allow	Consenti
+	Deny	Nega
+	Wrong name or password.	Nome o password errati.
+	The MCP server is off: turn it on in the launcher's settings first.	Il server MCP è spento: prima attivalo nelle impostazioni del launcher.
+	This request isn't valid: {why}	Questa richiesta non è valida: {why}
+
+# Signing in as a launcher server's administrator, and what the server has installed.
+	Signed in as administrator	Accesso come amministratore
+	Sign out	Esci
+	Sign in as administrator	Accedi come amministratore
+	Sign in	Accedi
+	On this server	Su questo server
+	Browser version {version}	Versione browser {version}
+	MCP tool ready	Strumento MCP pronto
+	MCP tool not installed	Strumento MCP non installato
+	MCP on	MCP attivo
+	MCP off	MCP spento
+	Sign in to change these.	Accedi per modificarle.
+	Each client (token) has its own folder in it: it works on the files there, not on documents open in visitors' browsers.	Ogni client (token) ha qui la sua cartella: lavora sui file che contiene, non sui documenti aperti nel browser dei visitatori.
+	Files	File
+	No files yet.	Ancora nessun file.
+	Earlier files (from before each client had its own folder)	File precedenti (da prima che ogni client avesse la sua cartella)
+	A revoked token	Un token revocato
+	Add files…	Aggiungi file…
+	Delete	Elimina
+	Delete this file?	Eliminare questo file?
+	deleted at the next clean-up	eliminato alla prossima pulizia
+	kept	conservato
+	Space per client	Spazio per client
+	Let MCP clients download files from web addresses	Consenti ai client MCP di scaricare file da indirizzi web
+	Adds the launcher_file_from_url tool: the server fetches a public https address into the client's folder. Off unless you need it.	Aggiunge lo strumento launcher_file_from_url: il server scarica un indirizzo https pubblico nella cartella del client. Lascialo spento se non ti serve.
+	Revoke it? Its files on the server are deleted too.	Revocarlo? Anche i suoi file sul server verranno eliminati.
+@plural	deleted in {n} day|deleted in {n} days	eliminato tra {n} giorno|eliminato tra {n} giorni
+@plural	…and {n} more file|…and {n} more files	…e {n} altro file|…e altri {n} file
+	MCP tool not usable	Strumento MCP non utilizzabile
+	Not yet compatible with MCP	Non ancora compatibile con MCP
+	This version of the app can't keep its MCP tool inside its work folder, so the server doesn't run it. It will work once the app supports it.	Questa versione dell'app non può confinare il suo strumento MCP nella cartella di lavoro, quindi il server non lo avvia. Funzionerà quando l'app lo supporterà.
+	MCP tool built from source ({commit})	Strumento MCP compilato dai sorgenti ({commit})
+	When a release that's compatible comes out, the launcher uses it instead.	Quando uscirà una release compatibile, il launcher userà quella.
+	This release isn't compatible with MCP yet, but the app's source code is: the MCP tool can be built from it.	Questa release non è ancora compatibile con MCP, ma il codice sorgente dell'app sì: lo strumento MCP si può compilare da lì.
+	Waiting for the build service…	In attesa del servizio di compilazione…
+	Building the MCP tool from source… (5–20 minutes)	Compilazione dello strumento MCP dai sorgenti… (5–20 minuti)
+	The build failed: {why}	La compilazione non è riuscita: {why}
+	Building needs the build service (cli-builder) in the Docker Compose file: see the guide.	Per compilare serve il servizio di compilazione (cli-builder) nel file Docker Compose: vedi la guida.
+	Build again	Compila di nuovo
+	Build the MCP tool from source	Installa lo strumento MCP dai sorgenti
+	Install folder	Cartella di installazione
+	Default install folder	Cartella di installazione predefinita
+	System default	Predefinita di sistema
+	Browse…	Sfoglia…
+	Use default	Usa predefinita
+	New installs use this folder. Updates stay in their current location.	Le nuove installazioni usano questa cartella. Gli aggiornamenti restano dove si trovano.
+	Custom folders use AppImage on Linux.	Su Linux le cartelle personalizzate usano AppImage.
+	On Linux, custom folders use AppImage format.	Su Linux, le cartelle personalizzate usano il formato AppImage.
+	The system manages install locations here.	Qui le posizioni di installazione sono gestite dal sistema.
+@msg	couldn't use install folder {path}: {reason}	impossibile usare la cartella di installazione {path}: {reason}
+@msg	this release has no AppImage for a custom install folder	questo rilascio non ha un AppImage per una cartella di installazione personalizzata
+@msg	custom install folders aren't supported on this system	le cartelle di installazione personalizzate non sono supportate su questo sistema
+@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} esiste già e non è stato installato da ArtCraft Launcher
+@msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	impossibile spostare {path} nel Cestino ({reason}). Rimuovilo dal Finder.
+	Apps are placed inside this folder.	Le app vengono messe in questa cartella.
+	Replace what's there?	Sostituire ciò che c'è?
+	{path} already exists. Installing {name} will overwrite it.	{path} esiste già. Installando {name} verrà sovrascritto.
+	Replace	Sostituisci
+	Installing on Windows	Installazione su Windows
+	Arch package (.pkg.tar.zst)	Pacchetto Arch (.pkg.tar.zst)
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with {cmd} or sudo pacman -Syu	{name} è stata installata dal repository {repo} o dall'AUR ({pkg}). Aggiornala con {cmd} o sudo pacman -Syu
+@msg	{name} was installed from the {repo} repository or the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg}) or sudo pacman -Syu	{name} è stata installata dal repository {repo} o dall'AUR ({pkg}). Aggiornala con il tuo helper AUR (per esempio: yay -S {pkg}) o sudo pacman -Syu
+@msg	{name} was installed from the AUR ({pkg}). Update it with {cmd}	{name} è stata installata dall'AUR ({pkg}). Aggiornala con {cmd}
+@msg	{name} was installed from the AUR ({pkg}). Update it with your AUR helper (for example: yay -S {pkg})	{name} è stata installata dall'AUR ({pkg}). Aggiornala con il tuo helper AUR (per esempio: yay -S {pkg})
+	Recently updated	Aggiornate di recente
+	Name (A–Z)	Nome (A–Z)
+	Name (Z–A)	Nome (Z–A)
+	Frequently used	Usate più spesso
+	Next app	App successiva
+	Previous app	App precedente
+	Show {n} more changes	Mostra altre {n} modifiche
+	Last updated: {date}	Ultimo aggiornamento: {date}
+column	Version	Versione
+	This server's launcher is updated with its Docker image.	Su questo server il launcher si aggiorna con la sua immagine Docker.
+	On this server the launcher is updated with its Docker image. If it hasn't been updated yet, wait for the Docker version of the launcher to catch up with this release:	Su questo server il launcher si aggiorna con la sua immagine Docker. Se non è ancora stato aggiornato, attendi che la versione Docker del launcher raggiunga questo rilascio:
+	craft-launcher-docker on GitHub	craft-launcher-docker su GitHub
+	More actions for {name}	Altre azioni per {name}
+	by {name}	di {name}
+	Pin to top	Fissa in alto
+	Unpin	Non fissare più
+	Pinned	Fissate
+	Reorder {name}	Riordina {name}
+	Move up	Sposta su
+	Move down	Sposta giù
+	Retry update	Riprova l'aggiornamento
+craft-anything	Find out how any software works, then craft your own	Scopri come funziona qualsiasi software, poi crea il tuo
+solidcraft	Parametric 3D CAD	CAD 3D parametrico
+column	Author	Autore
+	Choose version	Scegli la versione
+	latest {version}	ultima {version}
+	{version} (latest release)	{version} (ultima release)
+	Launcher version	Versione del launcher
+	Nightly	Nightly
+	Nightly (none published yet)	Nightly (nessuna ancora pubblicata)
+	Install version {version}	Installa la versione {version}
+	Download selected version	Scarica la versione scelta
+	Older launcher versions require a manual reinstall.	Le versioni precedenti del launcher vanno reinstallate a mano.
+	Your files may not open in older versions.	Le versioni precedenti potrebbero non aprire i tuoi file.
+	Enable automatic installs in Settings to follow new nightly builds.	Attiva le installazioni automatiche nelle Impostazioni per seguire le nuove build nightly.
+texturecraft	3D texture painting	Pittura di texture 3D
+texturecraft	Paint materials on 3D models and export textures.	Dipingi materiali sui modelli 3D ed esporta le texture.
+texturecraft	Materials	Materiali
+texturecraft	Mesh maps	Mappe della mesh
+texturecraft	Bake mesh maps and use smart materials.	Calcola le mappe della mesh e usa i materiali intelligenti.
+texturecraft	Paint textures on 3D models.	Dipingi texture sui modelli 3D.
+	Hide community apps	Nascondi le app della community
+materialcraft	Procedural material design	Progettazione procedurale di materiali
+materialcraft	Build materials with node graphs.	Costruisci materiali con grafi di nodi.
+materialcraft	Create tileable PBR materials and export texture maps.	Crea materiali PBR ripetibili senza giunture ed esporta le mappe delle texture.
+materialcraft	Node graphs	Grafi di nodi
+materialcraft	Combine noises, patterns and filters.	Combina rumori, motivi e filtri.
+materialcraft	Live previews	Anteprime dal vivo
+materialcraft	Preview materials in 2D and on 3D models.	Guarda l'anteprima dei materiali in 2D e sui modelli 3D.
+	Advanced	Avanzate
+	Migrate Flatpak bundles to ArtCraft OCI (experimental)	Migra i bundle Flatpak su ArtCraft OCI (sperimentale)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	All'aggiornamento, passa le app ufficiali al pacchetto corrispondente quando c'è. Altrimenti continua a usare i bundle.
+	The OCI repository is a preview with GPG verification disabled.	Il repository OCI è un'anteprima con la verifica GPG disattivata.
+	Installable apps	App installabili
+	Enable single-app PWAs	Abilita PWA singole app
+	Each installed app can be installed on its own (Install app in the browser's menu, or Add to Home Screen), with its own name and icon, besides the launcher.	Ogni app installata si può installare da sola (Installa app nel menu del browser, oppure Aggiungi alla schermata Home), con nome e icona propri, oltre al launcher.

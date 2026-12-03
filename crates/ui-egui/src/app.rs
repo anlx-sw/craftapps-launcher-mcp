@@ -85,6 +85,12 @@ pub enum Page {
     Apps,
     /// Craft Font Manager (desktop only).
     Fonts,
+    // hosted:begin
+    /// The launcher server's MCP page (hosted only).
+    HostedMcp,
+    /// The launcher server's settings (hosted, administrator only).
+    ServerSettings,
+    // hosted:end
 }
 
 pub(crate) struct Toast {
@@ -184,6 +190,9 @@ pub struct LauncherUi {
     /// The MCP client just added here, which only loads the entry when it starts: Settings offers
     /// to restart it until that is done or the entry is removed.
     pub(crate) mcp_restart_offer: Option<artcraft_launcher_core::protocol::McpClient>,
+    // hosted:begin
+    pub(crate) hosted: crate::hosted::HostedContext,
+    // hosted:end
     pub(crate) caps: Capabilities,
     pub(crate) platform: Option<Platform>,
     pub(crate) checking: bool,
@@ -366,6 +375,9 @@ impl LauncherUi {
             was_focused: true,
             auto_update_attempted: std::collections::BTreeSet::new(),
             discord_url: artcraft_launcher_core::catalog::DISCORD_URL,
+            // hosted:begin
+            hosted: Default::default(),
+            // hosted:end
             page: Page::Apps,
             #[cfg(not(target_arch = "wasm32"))]
             fonts: crate::fonts::FontsTab::new(),
@@ -792,6 +804,20 @@ impl LauncherUi {
             | Event::NightlyJobFinished { .. }
             | Event::NightlyJobRefused { .. }
             | Event::NightlyScheduling { .. } => false,
+            // hosted:begin
+            Event::HostedMcp(state) => {
+                self.hosted.apply(state);
+                true
+            }
+            Event::McpTokenCreated(token) => {
+                self.hosted.created_token = Some(token);
+                true
+            }
+            Event::HostedState(state) => {
+                self.hosted.apply_state(state);
+                true
+            }
+            // hosted:end
             Event::LauncherUpdate(r) => self.on_launcher_update(r),
             Event::CheckStarted => {
                 self.checking = true;
@@ -1118,6 +1144,19 @@ impl LauncherUi {
             #[cfg(not(target_arch = "wasm32"))]
             self.fonts.hidden();
             ui.add_space(18.0);
+            // hosted:begin
+            match self.page {
+                Page::HostedMcp => {
+                    self.hosted_mcp_page(ui);
+                    return;
+                }
+                Page::ServerSettings => {
+                    self.hosted_settings_page(ui);
+                    return;
+                }
+                _ => {}
+            }
+            // hosted:end
             egui::Frame::new().inner_margin(egui::Margin::symmetric(20, 0)).show(ui, |ui| self.apps_page(ui));
         });
         // Draw the popup over the page but let any modal that opened this frame take precedence.
@@ -1169,7 +1208,7 @@ impl LauncherUi {
     }
 
     pub fn set_page(&mut self, page: Page) {
-        self.page = if cfg!(target_arch = "wasm32") { Page::Apps } else { page };
+        let allowed = !cfg!(target_arch = "wasm32") || matches!(page, Page::HostedMcp | Page::ServerSettings); self.page = if allowed { page } else { Page::Apps };
     }
 
     /// Builds the Fonts page from `options` instead of the user's fonts and font store (tests).

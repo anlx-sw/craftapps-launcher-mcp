@@ -393,7 +393,13 @@ impl LauncherUi {
 
     /// The toggle between the launcher's pages, left out where there is only one (the web build).
     fn page_toggle(&mut self, ui: &mut Ui) {
-        let pages = pages();
+        // hosted:begin
+        let mut pages = pages();
+        if self.hosted.admin {
+            pages.push((Page::HostedMcp, widgets::Cell { label: tl!("MCP"), tip: tl!("Access tokens and work folders"), count: None }));
+            pages.push((Page::ServerSettings, widgets::Cell { label: tl!("Server"), tip: tl!("Apps on this server"), count: None }));
+        }
+        // hosted:end
         if pages.len() > 1 {
             let mut page = self.page;
             if widgets::cells(ui, &mut page, &pages) {
