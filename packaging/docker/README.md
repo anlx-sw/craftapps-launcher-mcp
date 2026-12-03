@@ -214,7 +214,7 @@ The launcher on the server is the Docker image: redeploy it (Coolify: **Redeploy
 `docker compose up -d --build`) to bring in a newer version. When ArtCraft Launcher releases a
 version this server doesn't have yet, the page shows it to everyone with a greyed-out **Update**
 button and a note to wait for the Docker version, with a link to
-[craft-launcher-docker](https://github.com/mccoy88f/craft-launcher-docker) to see whether it has
+[CraftApps Launcher MCP](https://github.com/anlx-sw/craftapps-launcher-mcp) to see whether it has
 caught up.
 
 ## How installing works
