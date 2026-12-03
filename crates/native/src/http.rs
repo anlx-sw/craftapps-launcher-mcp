@@ -386,6 +386,36 @@ impl Http {
         Self::get_bytes_with(agent, physical.as_ref(), max).map_err(|e| e.why)
     }
 
+    /// One bounded body from a public URL the user named (a launcher server fetches a file into an
+    /// MCP client\x27s work folder). `allowed` is asked about every hop, redirects included, so a
+    /// loopback or link-local target is refused before it is requested.
+    pub fn get_checked(&self, url: &str, max: u64, allowed: &dyn Fn(&str) -> Result<(), String>) -> Result<Vec<u8>, String> {
+        let mut current = url.to_string();
+        for _ in 0..=5 {
+            allowed(&current)?;
+            nightly_safe_url(&current)?;
+            let mut resp = self.no_redirect.get(&current).call().map_err(|e| format!("couldn\x27t reach {} ({e})", host(&current)))?;
+            match resp.status().as_u16() {
+                200 => {
+                    let announced = resp.headers().get("content-length").and_then(|v| v.to_str().ok()).and_then(|v| v.parse::<u64>().ok());
+                    let too_big = || format!("{} sends more than {max} bytes", host(&current));
+                    if announced.is_some_and(|n| n > max) {
+                        return Err(too_big());
+                    }
+                    let body = read_bytes_capped(&mut resp, max.min(usize::MAX as u64) as usize)
+                        .map_err(|e| if e.contains("larger than") { too_big() } else { format!("unreadable answer ({e})") })?;
+                    return Ok(body);
+                }
+                301 | 302 | 303 | 307 | 308 => {
+                    let location = resp.headers().get("location").and_then(|v| v.to_str().ok()).ok_or("a redirect without an address")?;
+                    current = nightly_redirect(&current, location)?;
+                }
+                s => return Err(format!("{} answered HTTP {s}", host(&current))),
+            }
+        }
+        Err("too many redirects".into())
+    }
+
     /// Nightly-only transport: one bounded decoded body and one elapsed-time budget, including
     /// redirects and body reads. Callers own logical URLs and the overall discovery budget;
     /// this method owns transport failure/backoff, not authoritative absence (except HTTP 404).

@@ -66,6 +66,9 @@ pub fn start() {
             log::error!("no canvas");
             return;
         };
+        // Served by a launcher server (`artcraft-launcher-server`), the page installs and opens
+        // apps through it; as a plain static site it lists releases and downloads.
+        let hosted = crate::server::probe().await;
         let result = eframe::WebRunner::new()
             .start(
                 canvas,
@@ -73,8 +76,11 @@ pub fn start() {
                 Box::new(|cc| {
                     let ctx = cc.egui_ctx.clone();
                     let settings: Settings = cc.storage.and_then(|s| eframe::get_value(s, SETTINGS_KEY)).unwrap_or_default();
-                    let backend = WebBackend::new(ctx.clone());
-                    Ok(Box::new(WebApp { ui: LauncherUi::new(&ctx, Box::new(backend), settings) }))
+                    let backend: Box<dyn Backend> = match hosted {
+                        Some(state) => Box::new(crate::server::ServerBackend::new(ctx.clone(), state)),
+                        None => Box::new(WebBackend::new(ctx.clone())),
+                    };
+                    Ok(Box::new(WebApp { ui: LauncherUi::new(&ctx, backend, settings), told_lang: None }))
                 }),
             )
             .await;
@@ -85,6 +91,13 @@ pub fn start() {
             log::error!("couldn't start: {e:?}");
         }
     });
+}
+
+/// Remembers the interface language in a cookie the launcher server's own pages read.
+fn set_lang_cookie(code: &str) {
+    let Some(document) = web_sys::window().and_then(|w| w.document()) else { return };
+    let Ok(html) = document.dyn_into::<web_sys::HtmlDocument>() else { return };
+    let _ = html.set_cookie(&format!("artcraft_lang={code}; Path=/; Max-Age=31536000; SameSite=Lax"));
 }
 
 /// The browser: nothing of the desktop's, but it knows whether the visitor asked for fewer animations.
@@ -98,11 +111,19 @@ impl Host for WebHost {
 
 struct WebApp {
     ui: LauncherUi,
+    /// The interface language last told to the server's own pages.
+    told_lang: Option<&'static str>,
 }
 
 impl eframe::App for WebApp {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.ui.logic(ctx, &mut WebHost);
+        // The sign-in and OAuth pages the server draws itself follow the language chosen here.
+        let code = i18n::current().code();
+        if self.told_lang != Some(code) {
+            self.told_lang = Some(code);
+            set_lang_cookie(code);
+        }
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
@@ -124,43 +145,12 @@ struct WebBackend {
     platform: Option<Platform>,
     checking: Rc<RefCell<bool>>,
     prereleases: bool,
-    /// Apps whose details pictures are on their way (a second request meanwhile does nothing).
-    pictures_busy: Rc<RefCell<std::collections::HashSet<&'static str>>>,
+    pictures_busy: PicturesBusy,
 }
 
 impl WebBackend {
     fn new(ctx: egui::Context) -> Self {
         Self { events: Rc::default(), ctx, platform: visitor_platform(), checking: Rc::default(), prereleases: false, pictures_busy: Rc::default() }
-    }
-
-    /// Fetches the pictures of an app's details page, lead first. The browser keeps them in its own
-    /// cache, so there is nothing to save here.
-    fn fetch_screenshots(&self, app: &str) {
-        let Some(details) = AppDetails::by_id(app) else { return };
-        if !self.pictures_busy.borrow_mut().insert(details.id) {
-            return;
-        }
-        let (events, ctx, busy) = (self.events.clone(), self.ctx.clone(), self.pictures_busy.clone());
-        wasm_bindgen_futures::spawn_local(async move {
-            // Once the network has failed the rest would fail the same way: say so at once.
-            let mut offline: Option<String> = None;
-            for shot in details.shots {
-                let result = match (&offline, details.screenshot_url(shot.key)) {
-                    (Some(why), _) => Err(why.clone()),
-                    (None, Some(url)) => picture_or_fallback(details, shot.key, &url).await.map_err(|failure| match failure {
-                        PictureError::Network(why) => {
-                            offline = Some(why.clone());
-                            why
-                        }
-                        PictureError::Picture(why) => why,
-                    }),
-                    (None, None) => Err("this page has no such picture".to_string()),
-                };
-                events.borrow_mut().push(Event::Screenshot { app: details.id.to_string(), key: shot.key.to_string(), result });
-                ctx.request_repaint();
-            }
-            busy.borrow_mut().remove(details.id);
-        });
     }
 
     fn check(&self) {
@@ -207,19 +197,37 @@ impl WebBackend {
     }
 }
 
-/// The picture at `url` (getartcraft.com), or else the same picture from the GitHub fallback. A
-/// picture-specific answer from the fallback is kept, so it doesn't read as a network failure.
-async fn picture_or_fallback(details: &AppDetails, key: &str, url: &str) -> Result<Vec<u8>, PictureError> {
-    let primary = match picture(url).await {
-        Ok(bytes) => return Ok(bytes),
-        Err(primary) => primary,
-    };
-    let Some(fallback) = details.screenshot_fallback_url(key) else { return Err(primary) };
-    match picture(&fallback).await {
-        Ok(bytes) => Ok(bytes),
-        Err(fallback @ PictureError::Picture(_)) => Err(fallback),
-        Err(PictureError::Network(_)) => Err(primary),
+/// Apps whose details pictures are on their way (a second request meanwhile does nothing).
+pub(crate) type PicturesBusy = Rc<RefCell<std::collections::HashSet<&'static str>>>;
+
+/// Fetches the pictures of an app's details page, lead first. The browser keeps them in its own
+/// cache, so there is nothing to save here.
+pub(crate) fn fetch_screenshots(app: &str, events: &Rc<RefCell<Vec<Event>>>, ctx: &egui::Context, busy: &PicturesBusy) {
+    let Some(details) = AppDetails::by_id(app) else { return };
+    if !busy.borrow_mut().insert(details.id) {
+        return;
     }
+    let (events, ctx, busy) = (events.clone(), ctx.clone(), busy.clone());
+    wasm_bindgen_futures::spawn_local(async move {
+        // Once the network has failed the rest would fail the same way: say so at once.
+        let mut offline: Option<String> = None;
+        for shot in details.shots {
+            let result = match (&offline, details.screenshot_url(shot.key)) {
+                (Some(why), _) => Err(why.clone()),
+                (None, Some(url)) => picture(&url).await.map_err(|failure| match failure {
+                    PictureError::Network(why) => {
+                        offline = Some(why.clone());
+                        why
+                    }
+                    PictureError::Picture(why) => why,
+                }),
+                (None, None) => Err("this page has no such picture".to_string()),
+            };
+            events.borrow_mut().push(Event::Screenshot { app: details.id.to_string(), key: shot.key.to_string(), result });
+            ctx.request_repaint();
+        }
+        busy.borrow_mut().remove(details.id);
+    });
 }
 
 /// Why a picture couldn't be had.
@@ -339,7 +347,7 @@ async fn latest(query: &release::ReleaseQuery, prereleases: bool) -> Result<Late
 }
 
 /// The visitor's OS and CPU, as far as the browser says.
-fn visitor_platform() -> Option<Platform> {
+pub(crate) fn visitor_platform() -> Option<Platform> {
     let nav = web_sys::window()?.navigator();
     let ua = nav.user_agent().ok()?.to_lowercase();
     let os = if ua.contains("windows") {
@@ -367,7 +375,7 @@ impl Backend for WebBackend {
     fn send(&mut self, command: Command) {
         match command {
             Command::CheckForUpdates { .. } => self.check(),
-            Command::FetchScreenshots { app } => self.fetch_screenshots(&app),
+            Command::FetchScreenshots { app } => fetch_screenshots(&app, &self.events, &self.ctx, &self.pictures_busy),
             Command::Configure(o) => {
                 let changed = o.prereleases != self.prereleases;
                 self.prereleases = o.prereleases;
@@ -384,7 +392,7 @@ impl Backend for WebBackend {
     }
 
     fn capabilities(&self) -> Capabilities {
-        Capabilities { manage_apps: false, reveal_label: "", self_update: false, desktop_shortcuts: false }
+        Capabilities { manage_apps: false, reveal_label: "", self_update: false, install_apps: false, web_apps: false, desktop_shortcuts: false }
     }
 
     fn platform(&self) -> Option<Platform> {

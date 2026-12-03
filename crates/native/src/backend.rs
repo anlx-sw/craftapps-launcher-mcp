@@ -500,7 +500,7 @@ impl Backend for RefusedNightlyBackend {
         std::mem::take(&mut self.events)
     }
     fn capabilities(&self) -> Capabilities {
-        Capabilities { manage_apps: false, reveal_label: "Show", self_update: false, desktop_shortcuts: false }
+        Capabilities { manage_apps: false, reveal_label: "Show", self_update: false, install_apps: false, web_apps: false, desktop_shortcuts: false }
     }
     fn platform(&self) -> Option<Platform> {
         self.platform
@@ -3699,6 +3699,8 @@ impl Backend for NativeBackend {
                 let shared = self.shared.clone();
                 std::thread::spawn(move || run_mcp(&shared, cmd));
             }
+            // The launcher-server administrator commands; this desktop backend has no server.
+            Command::Mcp(_) | Command::SignIn | Command::SignOut | Command::McpDownload { .. } | Command::McpUpload { .. } => {}
         }
     }
 
@@ -3721,6 +3723,8 @@ impl Backend for NativeBackend {
             manage_apps: true,
             reveal_label,
             self_update: self.shared.channel == artcraft_launcher_core::nightly::InstallChannel::Stable && self.launcher_update_job().is_some(),
+            install_apps: true,
+            web_apps: false,
             desktop_shortcuts: self.shared.channel == artcraft_launcher_core::nightly::InstallChannel::Stable
                 && matches!(self.platform.map(|p| p.os), Some(Os::Windows)),
         }
