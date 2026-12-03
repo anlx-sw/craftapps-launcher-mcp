@@ -95,6 +95,24 @@ pub enum Command {
     },
     /// Change how the backend behaves.
     Configure(BackendOptions),
+    /// Change a launcher server's MCP server (its administrator only).
+    Mcp(crate::hosted::McpChange),
+    /// Go to a launcher server's sign-in page (and come back signed in as its administrator).
+    SignIn,
+    /// End the administrator's session on a launcher server.
+    SignOut,
+    /// Download a file of an MCP client's work folder on a launcher server (its administrator).
+    McpDownload {
+        app: String,
+        client: String,
+        path: String,
+    },
+    /// Pick files on this device and put them in an MCP client's work folder on a launcher
+    /// server (its administrator).
+    McpUpload {
+        app: String,
+        client: String,
+    },
     /// The app ids in the order they are on screen. Downloads run one at a time, and those
     /// waiting go in this order.
     DownloadOrder(Vec<String>),
@@ -212,7 +230,7 @@ pub enum NightlyOperation {
 }
 
 /// What a running job is doing.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum JobPhase {
     Downloading {
         done: u64,
@@ -234,7 +252,7 @@ pub enum JobPhase {
 }
 
 /// A partly downloaded file waiting to be resumed.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PausedDownload {
     pub done: u64,
     /// 0 when unknown.
@@ -414,6 +432,12 @@ pub enum Event {
         key: String,
         result: Result<Vec<u8>, String>,
     },
+    /// A launcher server's MCP server, for its administrator (replaces any earlier state).
+    HostedMcp(crate::hosted::McpState),
+    /// The whole launcher-server state: which apps are installed, and who is asking.
+    HostedState(crate::hosted::ServerState),
+    /// A new MCP access token's secret, shown once.
+    McpTokenCreated(String),
     NightlyStatus {
         app: String,
         status: NightlyStatus,
@@ -493,6 +517,12 @@ pub struct Capabilities {
     /// once it has found a newer launcher, so the UI reads
     /// it again on [`Event::LauncherUpdate`].
     pub self_update: bool,
+    /// With `manage_apps`: this user may install, update and remove apps, not just open them. Always
+    /// on the desktop; on a launcher server, only for its administrator.
+    pub install_apps: bool,
+    /// The apps are browser builds a launcher server hosts: Open opens one in a new tab, and an
+    /// app counts as available when its release has a web bundle.
+    pub web_apps: bool,
     /// Offer "Add desktop shortcut" for installed apps (Windows desktop only).
     pub desktop_shortcuts: bool,
 }
@@ -536,6 +566,11 @@ pub trait Backend {
     }
     /// Unix seconds now.
     fn now(&self) -> i64;
+    /// On a launcher server, whether this page is signed in as its administrator; `None` where
+    /// there's nobody to sign in as (the desktop, a static site).
+    fn signed_in(&self) -> Option<bool> {
+        None
+    }
 }
 
 #[cfg(test)]
