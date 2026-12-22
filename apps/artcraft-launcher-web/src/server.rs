@@ -13,11 +13,11 @@ use std::time::Duration;
 
 use artcraft_launcher_core::hosted::{McpAnswer, McpChange, McpFiles, McpState, REQUEST_HEADER, Releases, ServerState, url_component};
 use artcraft_launcher_core::protocol::{Backend, Capabilities, Command, Event, LatestRelease, Origin, Source};
-use artcraft_launcher_core::{Platform, SUITE, version};
+use artcraft_launcher_core::{Arch, Os, Platform, SUITE, version};
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::JsFuture;
 
-use crate::web::{PicturesBusy, fetch_screenshots, visitor_platform};
+use crate::web::{PicturesBusy, fetch_screenshots};
 
 /// How often to look at the server while one of its jobs runs, and otherwise (the administrator
 /// may install something while a visitor has the page open).
@@ -56,11 +56,11 @@ pub struct ServerBackend {
 }
 
 impl ServerBackend {
-    pub fn new(ctx: egui::Context, state: ServerState) -> Self {
+    pub fn new(ctx: egui::Context, state: ServerState, visitor: Option<(Os, Option<Arch>)>) -> Self {
         let this = Self {
             events: Rc::default(),
             ctx,
-            platform: visitor_platform(),
+            platform: visitor.and_then(|(os, arch)| arch.map(|arch| Platform { os, arch })),
             admin: state.admin,
             prereleases: false,
             checking: Rc::default(),
