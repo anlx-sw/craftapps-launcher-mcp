@@ -268,7 +268,11 @@ impl LauncherUi {
         let utility = 40.0;
         let win_gap = if wide_desktop { 16.0 } else { 8.0 };
         let utility_w = if wide_desktop { 36.0 * 2.0 - widgets::JOINED_OVERLAP } else { utility * 2.0 };
-        let right_w = right_inset + utility_w + if bar == TitleBar::Custom { widgets::window_buttons_width() + win_gap } else { 0.0 };
+        // hosted:begin
+        // Room for the hosted build's sign-in button beside the utility icons.
+        let hosted_sign_w = if self.hosted.active { 88.0 } else { 0.0 };
+        // hosted:end
+        let right_w = right_inset + utility_w + hosted_sign_w + if bar == TitleBar::Custom { widgets::window_buttons_width() + win_gap } else { 0.0 };
         let mac_w = if bar == TitleBar::MacOs { TRAFFIC_LIGHTS_W } else { 0.0 };
         let full_brand_w = if wide_desktop { 258.0 } else { side_pad + logo.x + 16.0 };
         let compact_brand = !wide_desktop && mac_w + full_brand_w + tabs_w + 12.0 + right_w > width;
@@ -317,6 +321,19 @@ impl LauncherUi {
                     self.dialog = Some(Dialog::Settings);
                 }
                 self.bell(ui, utility);
+                // hosted:begin
+                if self.hosted.active {
+                    ui.add_space(8.0);
+                    let (label, target, tip) = if self.hosted.admin {
+                        ("Sign out", "admin/logout", "Sign out of the launcher server")
+                    } else {
+                        ("Sign in", "admin/login", "Sign in as the server's administrator")
+                    };
+                    if widgets::button(ui, label, widgets::Kind::Secondary, 0.0).on_hover_text(tip).clicked() {
+                        ui.ctx().open_url(egui::OpenUrl::same_tab(target));
+                    }
+                }
+                // hosted:end
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                     if ui.available_width() + 0.5 < tabs_w {
                         self.header_page_menu(ui, &choices);
