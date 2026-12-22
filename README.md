@@ -157,4 +157,4 @@ Copyright (c) 2026 ArtCraft Team and the ArtCraft Launcher contributors; require
 The launcher is developed at [storytold/craft-launcher](https://github.com/storytold/craft-launcher).
 The hosted server layer started in
 [mccoy88f/craft-launcher-docker](https://github.com/mccoy88f/craft-launcher-docker) and has since
-been carried onto upstream `v0.20.7` in this repository.
+been carried onto upstream `v0.21.0` in this repository.
